@@ -1,0 +1,218 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --paypal-blue: #0070BA;
+    --paypal-dark-blue: #003087;
+    --light-grey: #f8f9fa; /*  light grey */
+    --text-color: #212529;  /* Bootstrap's default text color */
+    --success-green: #198754; /* Bootstrap's success green */
+    --danger-red: #dc3545; /* Bootstrap's danger red */
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--light-grey);
+}
+
+/* --- Theming Bootstrap Components --- */
+
+h1, h3 {
+    color: var(--paypal-dark-blue);
+    font-weight: 700;
+}
+
+.btn-primary {
+    background-color: var(--paypal-dark-blue);
+    border-color: var(--paypal-dark-blue);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--paypal-blue);
+    border-color: var(--paypal-blue);
+}
+
+.btn-group > .btn.active, .tip-options-grid > .btn.active {
+    background-color: var(--paypal-blue);
+    border-color: var(--paypal-blue);
+}
+
+.btn-success {
+    background-color: var(--success-green);
+    border-color: var(--success-green);
+}
+
+.form-control:focus {
+    border-color: var(--paypal-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 112, 186, 0.25);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Styles for Unified Form Layout (index.html) --- */
+
+.step-section {
+    width: 100%;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.step-number {
+    background-color: var(--paypal-dark-blue);
+    color: white;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-header h3 {
+    margin-bottom: 0;
+}
+
+/* Attractive Tip Section Layout */
+.tip-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
+}
+.custom-tip-input {
+    text-align: center;
+}
+
+/* Participant Headers */
+.participant-headers {
+    display: grid;
+    grid-template-columns: 1fr 1fr 40px;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.participant-headers span:last-child {
+    opacity: 0; /* Hide header for the remove button column */
+}
+
+/* --- Styles for Participant List (split.html) --- */
+.list-group-item {
+    background-color: transparent;
+}
+
+.total-per-person {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.total-per-person strong {
+    color: var(--success-green);
+}
+
+.participant-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+    transition: box-shadow 0.2s ease-in-out;
+}
+.participant-list-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.participant-details .name {
+    font-weight: 700;
+    display: block;
+}
+.participant-details .paypal-user {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+.payment-actions {
+    min-width: 180px;
+    text-align: right;
+}
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+.simulate-btn {
+    min-width: 180px;
+}
+.paid-badge {
+    background-color: var(--success-green);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    padding: .55rem;
+    border-radius: .375rem;
+    display: inline-block;
+    min-width: 180px;
+}
+
+@media (max-width: 576px) {
+    .participant-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .payment-actions { width: 100%; text-align: left; }
+    .payment-options { flex-direction: row; align-items: stretch; width: 100%; }
+    .payment-options > * { flex-grow: 1; }
+    .simulate-btn, .paid-badge { min-width: auto; }
+    .participant-headers { display: none; }
+}
+
+/* --- NEW FLASH MESSAGE STYLES --- */
+.flash-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, top 0.3s ease;
+}
+.flash-message.show {
+    top: 40px;
+    opacity: 1;
+    visibility: visible;
+}
+.flash-message.success {
+    background-color: var(--success-green);
+}
+.flash-message.error {
+    background-color: var(--danger-red);
+}
+
+/* Modal styles (unchanged) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); display: flex;
+    justify-content: center; align-items: center; z-index: 1050;
+}
+.modal-overlay.hidden { display: none; }
+.modal-content {
+    background-color: white; padding: 2rem; border-radius: 0.5rem;
+    width: 90%; max-width: 400px; position: relative;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+.modal-close-btn { position: absolute; top: 1rem; right: 1rem; }
