@@ -1,5 +1,5 @@
 {
-  "name": "SplitSettle",
+  "name": "split-settle",
   "version": "1.0.0",
   "description": "A full-stack bill splitting application with shareable links and PayPal integration.",
   "main": "server.js",
