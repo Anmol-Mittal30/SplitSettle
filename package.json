@@ -1,10 +1,11 @@
 {
-  "name": "paypal-splitter",
+  "name": "SplitSettle",
   "version": "1.0.0",
-  "description": "a full stack bill splitter app using paypal servies for payment",
-  "main": "index.js",
+  "description": "A full-stack bill splitting application with shareable links and PayPal integration.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "keywords": [
     "paypal",
@@ -14,14 +15,19 @@
     "express",
     "mongodb"
   ],
-  "author": "",
+  "author": "Anmol Mittal",
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "@paypal/checkout-server-sdk": "^1.0.3",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "express": "^5.1.0",
-    "mongoose": "^8.19.0"
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
