@@ -6,8 +6,7 @@ A full-stack web application designed to simplify group expenses. SplitSettle al
 
 This project was built to solve a common real-world problem in the P2P payment space, demonstrating a complete end-to-end understanding of modern web development, from UI design to backend API creation and database management.
 
-![SplitSettle Screenshot](https://i.imgur.com/your-screenshot-url.png)
-*(**Action Required:** Please take a screenshot of your deployed application and replace the URL above to showcase your project visually.)*
+
 
 ---
 
@@ -94,7 +93,7 @@ git clone [https://github.com/Anmol-Mittal30/SplitSettle.git](https://github.com
 
  # PayPal Secret ID
     PAYPAL_SECRET=your_paypal_secret_id
-    ```
+    
 
 5.  **Run the application:**
     ```bash
